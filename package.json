@@ -1,0 +1,27 @@
+{
+  "name": "imessage-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "pnpm --filter @scheduler/web test:e2e",
+    "migrate": "pnpm --filter @scheduler/backend migrate",
+    "migrate:create": "pnpm --filter @scheduler/backend migrate:create",
+    "seed": "pnpm --filter @scheduler/backend seed",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.5",
+    "typescript": "^5.9.2"
+  }
+}

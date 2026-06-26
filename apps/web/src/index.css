@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface: 248 250 253;
+    --surface-raised: 255 255 255;
+    --surface-sunken: 241 245 251;
+    --border: 226 232 240;
+    --text-strong: 15 23 42;
+    --text: 51 65 85;
+    --text-muted: 100 116 139;
+    --glow-a: 222 234 255;
+    --glow-b: 235 238 255;
+  }
+
+  .dark {
+    --surface: 8 11 22;
+    --surface-raised: 17 24 42;
+    --surface-sunken: 12 17 31;
+    --border: 30 41 64;
+    --text-strong: 241 245 252;
+    --text: 203 213 230;
+    --text-muted: 138 150 173;
+    --glow-a: 18 33 73;
+    --glow-b: 26 24 64;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: theme("fontFamily.sans");
+    color: rgb(var(--text));
+    background-color: rgb(var(--surface));
+  }
+
+  ::selection {
+    background-color: rgb(var(--brand-500, 51 102 255) / 0.22);
+  }
+}
+
+@layer components {
+  .app-backdrop {
+    background-color: rgb(var(--surface));
+    background-image:
+      radial-gradient(60rem 40rem at 12% -10%, rgb(var(--glow-a) / 0.4), transparent 60%),
+      radial-gradient(50rem 38rem at 92% 0%, rgb(var(--glow-b) / 0.35), transparent 55%);
+  }
+
+  .panel {
+    background-color: rgb(var(--surface-raised));
+    border: 1px solid rgb(var(--border) / 0.8);
+    box-shadow: theme("boxShadow.card");
+  }
+
+  .field {
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    color: rgb(var(--text-strong));
+  }
+
+  .field::placeholder {
+    color: rgb(var(--text-muted) / 0.8);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: rgb(51 102 255 / 0.55);
+    box-shadow: 0 0 0 4px rgb(51 102 255 / 0.12);
+  }
+
+  .text-strong {
+    color: rgb(var(--text-strong));
+  }
+
+  .text-soft {
+    color: rgb(var(--text-muted));
+  }
+
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
